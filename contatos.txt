@@ -1,0 +1,13 @@
+# FORMAS DE CONTATO DO PORTFÓLIO
+#
+# Como editar:
+#   - Escreva o endereço depois da barra. O que ficar vazio não aparece no site.
+#   - WhatsApp: só o número com DDD, por exemplo 51 99999-0000
+#   - Tudo o que for escrito aqui fica público.
+#   - O formulário de mensagem aparece quando há WhatsApp ou E-mail preenchido.
+
+WhatsApp |
+E-mail |
+LinkedIn | https://www.linkedin.com/in/rodriguesluiza5
+Instagram |
+GitHub | https://github.com/rodriguesluiza5
