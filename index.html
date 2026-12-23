@@ -315,6 +315,29 @@ h1::after { content: ""; position: absolute; left: 3%; right: 1%; bottom: -.02em
 @keyframes asa { to { transform: scaleY(.35); } }
 .fumaca path { animation: sobefumo 4s ease-in-out infinite; }
 @keyframes sobefumo { 0% { opacity: 0; transform: translateY(10px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-18px); } }
+/* Botão flutuante de contato: some quando a parte de contato já está na tela. */
+.flutua { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 15; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; transition: opacity .3s, transform .4s var(--saida), visibility .3s; }
+.flutua.some { opacity: 0; transform: translateY(24px); visibility: hidden; }
+.flutua-abre { pointer-events: auto; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 24px 0 20px; border: 0; border-radius: 30px; background: var(--ambar); color: var(--tinta); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px rgb(0 0 0 / .4); transition: transform .3s var(--mola); }
+.flutua-abre:hover { transform: translateY(-3px); }
+.flutua-abre svg { width: 26px; height: 26px; flex: none; }
+.flutua-abre .x, .flutua.aberto .balao { display: none; }
+.flutua.aberto .x { display: block; }
+.flutua:not(.aberto) .balao { animation: aceno 7s 3s infinite; transform-origin: 50% 80%; }
+@keyframes aceno { 0%, 90%, 100% { transform: none; } 92%, 96% { transform: rotate(-14deg); } 94%, 98% { transform: rotate(14deg); } }
+.flutua-lista { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; visibility: hidden; transition: visibility .25s; }
+.flutua.aberto .flutua-lista { visibility: visible; }
+.flutua.some .flutua-lista { visibility: hidden; }
+.flutua-lista a { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border-radius: 24px; background: var(--creme); color: var(--tinta); font-size: 16px; font-weight: 600; box-shadow: 0 6px 18px rgb(0 0 0 / .35); opacity: 0; transform: translateY(16px) scale(.9); transform-origin: 100% 100%; transition: opacity .2s, transform .35s var(--mola); transition-delay: calc(var(--k) * 40ms); }
+.flutua.aberto .flutua-lista a { pointer-events: auto; opacity: 1; transform: none; }
+.flutua-lista a:hover { background: #fff; }
+.flutua-lista svg { width: 20px; height: 20px; flex: none; }
+.flutua :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .flutua-abre { width: 60px; padding: 0; justify-content: center; }
+  .flutua-abre span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) { .flutua, .flutua * { animation: none !important; transition: none !important; } }
 footer { position: relative; z-index: 2; margin-top: auto; padding: 22px 0; display: flex; justify-content: space-between; gap: 16px; color: var(--creme); font-size: 16px; text-align: left; }
 footer a { white-space: nowrap; padding: 10px 0; margin: -10px 0; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -550,6 +573,15 @@ GitHub | https://github.com/rodriguesluiza5
 </section>
 </main>
 
+<div class="flutua" id="flutua">
+  <div class="flutua-lista" id="flutua-lista"></div>
+  <button class="flutua-abre" id="flutua-abre" type="button" aria-expanded="false" aria-controls="flutua-lista">
+    <svg class="balao" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm2.500 6a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM12 9a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm4.500 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/></svg>
+    <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span>Fala comigo</span>
+  </button>
+</div>
+
 <!-- Telas dos projetos. Para mostrar o botão do repositório, preencha data-repositorio com o endereço (só se ele for público). -->
 <dialog class="tela" id="projeto-axis" data-repositorio="" aria-label="AXIS" style="--f:#162D60;--f2:#1D3B7C;--d:#F2A65A;--dt:#14263F">
   <div class="tela-topo"><div class="conteudo"><button class="voltar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar aos projetos</button></div></div>
@@ -702,7 +734,23 @@ GitHub | https://github.com/rodriguesluiza5
       b.type = "submit"; b.value = enderecos[c](v);
       return b;
     }));
+    // O botão flutuante repete os mesmos canais e, se houver formulário, leva até ele.
+    const atalhos = $$("#canais a").map(a => { const c = a.cloneNode(true); c.className = ""; return c; });
+    if (envio.length) {
+      const a = cria("a", ""); a.href = "#contato";
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="#14263F" aria-hidden="true"><path d="M3 17.200V21h3.800L18 9.800 14.200 6zM20.700 7.100a1 1 0 0 0 0-1.400l-2.400-2.400a1 1 0 0 0-1.400 0L15 5.200 18.800 9z"/></svg>';
+      a.append("Escrever mensagem"); atalhos.push(a);
+    }
+    atalhos.forEach((a, k) => a.style.setProperty("--k", atalhos.length - 1 - k));
+    $("#flutua-lista").replaceChildren(...atalhos);
   };
+  const flutua = $("#flutua"), flutuaAbre = $("#flutua-abre");
+  const abrirFlutua = v => { flutua.classList.toggle("aberto", v); flutuaAbre.setAttribute("aria-expanded", v); };
+  flutuaAbre.addEventListener("click", () => abrirFlutua(!flutua.classList.contains("aberto")));
+  $("#flutua-lista").addEventListener("click", () => abrirFlutua(false));
+  document.addEventListener("click", e => { if (!flutua.contains(e.target)) abrirFlutua(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && flutua.classList.contains("aberto")) { abrirFlutua(false); flutuaAbre.focus(); } });
+  new IntersectionObserver(([e]) => { flutua.classList.toggle("some", e.isIntersecting); if (e.isIntersecting) abrirFlutua(false); }, { rootMargin: "0px 0px -35% 0px" }).observe($("#contato"));
   $("#carta").addEventListener("submit", e => {
     e.preventDefault();
     const d = new FormData(e.target), destino = (e.submitter || $("#envios button")).value;
