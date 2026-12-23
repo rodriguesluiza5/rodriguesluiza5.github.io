@@ -1,0 +1,20 @@
+# CERTIFICADOS E FERRAMENTAS DO PORTFÓLIO
+#
+# Como editar:
+#   - Um certificado por linha:  Nome | Instituição | Data | Desenho
+#   - Para tirar um certificado, apague a linha dele.
+#   - O certificado aparece na área que está entre [colchetes] acima dele.
+#   - Desenhos: grafico, planilha, escudo, computador, algoritmo, codigo, banco, nuvem, medalha
+#     (se deixar sem desenho, aparece uma medalha)
+#   - Linhas que começam com # não aparecem no site.
+
+[Análise de Dados]
+Ferramentas: Excel, Power Query, Power BI
+Excel para Análise de Dados | Preditiva Analytics | Setembro de 2024 | grafico
+Microsoft Excel: do Básico ao Avançado | Udemy | Janeiro de 2024 | planilha
+Lei Geral de Proteção de Dados | UNIASSELVI | Abril de 2025 | escudo
+
+[Programação]
+Ferramentas: HTML, JavaScript, Python, API, Docker
+Computação: Fundamentos | IFRS | Janeiro de 2026 | computador
+Algoritmo | Curso em Vídeo | Maio de 2024 | algoritmo
